@@ -97,7 +97,7 @@ Any client that supports remote MCP servers with OAuth can connect to `https://q
 | `list_buckets` | Refreshes the visible buckets of one connection |
 | `list_objects` | One folder level, paginated |
 | `create_download_link` | Single-use link, valid 5 minutes |
-| `create_share_link` | Public share link for someone else, valid 5 minutes to 30 days (default 24 hours) |
+| `create_share_link` | Public share link for someone else, valid 5 minutes to 30 days (default 24 hours). Needs Read and Share. |
 | `create_upload_url` | Presigned `PUT` URL, valid 15 minutes, no overwrite by default |
 
 See [`tool-contract.md`](plugins/quicks3/skills/quicks3-operator/references/tool-contract.md) for schemas and errors.
@@ -111,7 +111,7 @@ See [`tool-contract.md`](plugins/quicks3/skills/quicks3-operator/references/tool
 | Upload refused because the object exists | The agent doesn't overwrite by default. Tell it explicitly to replace the file. |
 | Upload too large | The MCP server supports single uploads only (no multipart yet). Use the quickS3 web app for very large files. |
 | Download link fails | Links are single-use and last 5 minutes. Ask the agent to create a new one. |
-| Share link shows "Link unavailable" | The grant it was created under was revoked or expired, or read access was removed. |
+| Share link shows "Link unavailable" | The link was revoked, the grant it was created under was revoked or expired, Read or Share was removed, or the organisation switched share links off. |
 
 ## Learn more
 

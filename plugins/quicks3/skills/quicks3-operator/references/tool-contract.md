@@ -156,7 +156,7 @@ Creates public external state (not read-only). Input:
 }
 ```
 
-`expiresInSeconds` is optional: an integer from 300 (5 minutes) to 2592000 (30 days). The default is 86400 (24 hours). The grant must allow reading the object.
+`expiresInSeconds` is optional: an integer from 300 (5 minutes) to 2592000 (30 days). The default is 86400 (24 hours). The organisation can set a shorter maximum; a longer expiry is refused with the organisation's limit in the message. The grant must allow both Read and Share on the object.
 
 Structured result:
 
@@ -171,7 +171,7 @@ Structured result:
 
 This is the same link the quickS3 web app's Share dialog creates. Anyone who has it can download the file, any number of times, until `expiresAt`. The expiry never goes past the access grant's expiry; `limitedByGrant` is true when it was shortened for that reason.
 
-Each time the link is opened, quickS3 rechecks the grant it was created under and the object's read permission, then redirects to a fresh provider URL. Revoking the grant, the grant expiring, removing a role, or adding a deny disables the link. Opening a disabled link shows a "Link unavailable" page (403); an expired link shows "Link expired" (410).
+Each time the link is opened, quickS3 rechecks the grant it was created under and the object's Read and Share permissions, then redirects to a fresh provider URL. Revoking the grant, the grant expiring, removing a role, adding a deny, revoking the link on the Shared links page, or the organisation switching share links off disables the link. Opening a disabled link shows a "Link unavailable" page (403); an expired link shows "Link expired" (410).
 
 ## `create_upload_url`
 
@@ -218,7 +218,8 @@ Tool failures set `isError: true` and include a short message. Respond according
 - Invalid upload size: measure the file again; do not estimate.
 - Object exists: keep `overwrite: false` until the user authorizes replacement.
 - Upload too large: no multipart MCP tools are currently available.
-- Invalid expiry: `expiresInSeconds` must be from 300 to 2592000; correct the value rather than retrying.
+- Invalid expiry: `expiresInSeconds` must be from 300 to 2592000, or to the lower maximum the message names for this organisation; correct the value rather than retrying.
+- Share links switched off: the organisation has disabled public share links. Tell the user; only an Owner or Admin can switch them back on.
 - Links temporarily unavailable: server public-origin configuration is unavailable, or no unique share code could be generated; retrying the same call repeatedly is not useful.
 
 Provider failures are intentionally summarized. Do not ask quickS3 to reveal credentials, endpoints, signatures, stack traces, or raw provider error bodies.

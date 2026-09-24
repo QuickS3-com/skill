@@ -53,10 +53,10 @@ Return concise results as they arrive. Do not perform redundant verification lis
 
 `create_share_link` creates a public link: anyone who has it can download the file without a quickS3 account until it expires. Use it only when the user asks to share or send a file to someone. To fetch a file yourself, use `create_download_link` instead.
 
-- Set `expiresInSeconds` to the lifetime the user asked for, from 300 (5 minutes) to 2592000 (30 days). Convert phrases such as "for a week" to seconds (604800). If the user gave no duration, omit it to get the 24-hour default and say so.
+- Set `expiresInSeconds` to the lifetime the user asked for, from 300 (5 minutes) to 2592000 (30 days). The organisation may set a shorter maximum; if the call is refused for that, use the limit from the message and tell the user. Convert phrases such as "for a week" to seconds (604800). If the user gave no duration, omit it to get the 24-hour default and say so.
 - Give the returned `shareUrl` to the user; unlike transfer URLs, it is meant to be passed on. Tell them the exact `expiresAt`.
 - If `limitedByGrant` is true, tell the user the link expires sooner than requested because the quickS3 access grant expires then.
-- The link stops working if the user revokes the grant or loses read access to the file. Do not create a new link to work around a refusal.
+- Creating a link needs both Read and Share on the file. The link stops working if the user revokes the grant, loses Read or Share on the file, revokes the link, or the organisation switches share links off. Do not create a new link to work around a refusal.
 - Do not open the share link yourself to check that it works.
 
 ## Upload safely
