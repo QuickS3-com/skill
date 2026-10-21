@@ -34,7 +34,7 @@ Supported providers: AWS S3, Google Cloud Storage, Azure Blob Storage, Cloudflar
 The plugin bundles:
 
 - the quickS3 hosted MCP server (`https://quicks3.com/mcp`, Streamable HTTP with OAuth)
-- the `quicks3-operator` skill, which teaches the agent to list narrowly, download through single-use links, share files only when asked, and upload without overwriting by default
+- the `quicks3-operator` skill, which teaches the agent to list narrowly, download through short-lived links, share files only when asked, and upload without overwriting by default
 
 ## Install in Claude Code
 
@@ -96,7 +96,7 @@ Any client that supports remote MCP servers with OAuth can connect to `https://q
 | `list_connections` | Storage connections the grant can see, with their buckets |
 | `list_buckets` | Refreshes the visible buckets of one connection |
 | `list_objects` | One folder level, paginated |
-| `create_download_link` | Single-use link, valid 5 minutes |
+| `create_download_link` | Download link, valid 5 minutes, up to 5 uses |
 | `create_share_link` | Public share link for someone else, valid 5 minutes to 30 days (default 24 hours). Needs Read and Share. |
 | `create_upload_url` | Presigned `PUT` URL, valid 15 minutes, no overwrite by default |
 
@@ -110,7 +110,7 @@ See [`tool-contract.md`](plugins/quicks3/skills/quicks3-operator/references/tool
 | "Access denied" | The roles you delegated don't cover that connection, bucket, or folder, or the grant was revoked or expired. Update or renew the grant in quickS3. |
 | Upload refused because the object exists | The agent doesn't overwrite by default. Tell it explicitly to replace the file. |
 | Upload too large | The MCP server supports single uploads only (no multipart yet). Use the quickS3 web app for very large files. |
-| Download link fails | Links are single-use and last 5 minutes. Ask the agent to create a new one. |
+| Download link fails | Links last 5 minutes and work up to 5 times. Ask the agent to create a new one. |
 | Share link shows "Link unavailable" | The link was revoked, the grant it was created under was revoked or expired, Read or Share was removed, or the organisation switched share links off. |
 
 ## Learn more

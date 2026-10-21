@@ -41,12 +41,12 @@ Return concise results as they arrive. Do not perform redundant verification lis
 
 ## Download or read an object
 
-`create_download_link` returns a quickS3 `resource_link`, valid for five minutes and one successful redemption.
+`create_download_link` returns a quickS3 `resource_link`, valid for five minutes and up to five successful redemptions. A HEAD request checks the link without using it.
 
-- Follow the link once, promptly, with redirects enabled.
+- Follow the link promptly, with redirects enabled. One redemption is normally enough.
 - Keep the transfer URL out of the final response and logs; it is a short-lived bearer secret.
 - For “read this file,” download to an appropriate temporary or user-requested path and then read the local file with the correct file-handling tool.
-- If a redeemed link must be retried, request a fresh link. Do not repeatedly call the used URL.
+- If a download fails, retry the same link while it is valid. If it returns 410, request a fresh link instead of calling the used URL again.
 - Do not claim the file is missing solely because transfer redemption failed; distinguish link expiry/use, permission changes, signing failures, and transport failures when the response permits it.
 
 ## Share a file with someone

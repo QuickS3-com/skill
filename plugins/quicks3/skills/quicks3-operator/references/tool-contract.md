@@ -133,13 +133,13 @@ The content includes a `resource_link` to a quickS3 transfer URL. Structured res
 }
 ```
 
-The quickS3 transfer link lasts five minutes and permits one successful redemption. Redemption rechecks authorization, creates a provider URL lasting about one minute, consumes the handle, and redirects to the provider. Follow redirects. A fresh link is required after successful redemption.
+The quickS3 transfer link lasts five minutes and permits up to five successful redemptions. Each redemption rechecks authorization, creates a provider URL lasting about one minute, counts one use, and redirects to the provider. Follow redirects. A HEAD request runs the same checks and answers 200 without counting a use. A fresh link is required once the link expires or its uses run out.
 
 Common redemption responses:
 
 - `403 forbidden`: the grant or current permissions no longer allow the object.
 - `410 not_found`: the handle is unknown, or its connection was deleted after the link was issued.
-- `410 expired_or_used`: the handle expired or was already redeemed.
+- `410 expired_or_used`: the handle expired or all of its uses were spent.
 - `410 signing_failed`: the provider URL could not be created; this failure does not consume the handle.
 - Public `404 not_found`: malformed routing or an internal transfer lookup failure was deliberately concealed.
 
