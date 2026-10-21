@@ -21,7 +21,7 @@ Read-only. Input:
 { "includeBuckets": true }
 ```
 
-`includeBuckets` is optional and defaults to `true`. Set it to `false` to skip contacting the storage providers when only connection names are needed.
+`includeBuckets` is optional and defaults to `true`. Set it to `false` to omit the bucket inventories when only connection names are needed.
 
 Structured result:
 
@@ -34,7 +34,9 @@ Structured result:
       "provider": "r2",
       "canRead": true,
       "canWrite": false,
-      "buckets": ["documents", "media"]
+      "buckets": ["documents", "media"],
+      "bucketsRefreshedAt": "2026-09-11T07:52:00.000Z",
+      "bucketsStale": false
     },
     {
       "id": "conn_...",
@@ -50,7 +52,15 @@ Structured result:
 
 Only connections with an effective read or write allowance somewhere are returned. Reuse the ID; later tools do not accept the display name in its place.
 
-Each connection carries either `buckets` (same filtering as `list_buckets`) or `bucketsError` when its provider failed or took longer than about 8 seconds. One failing connection never fails the whole call. Retry a failed one with `list_buckets` if its buckets are needed. With `includeBuckets: false`, neither field is present.
+Each connection carries either `buckets` (same filtering as `list_buckets`) or `bucketsError`. One failing connection never fails the whole call. With `includeBuckets: false`, none of the bucket fields are present.
+
+Bucket inventories are cached per connection for 15 minutes, so a bucket created or deleted in the last few minutes may not show yet:
+
+- `bucketsRefreshedAt` is when the inventory was last fetched from the storage provider.
+- `bucketsStale` is `false` when the inventory is within the 15 minutes or was just fetched. It is `true` when the cache had expired and the provider could not be reached, so the last known inventory is returned instead.
+- `bucketsError` appears only when there is no cached inventory to fall back on and the provider failed or took longer than about 8 seconds.
+
+Call `list_buckets` for one connection when the user expects a bucket that is missing, when `bucketsStale` is true and the exact current list matters, or to retry after `bucketsError`.
 
 ## `list_buckets`
 
@@ -63,10 +73,14 @@ Read-only. Input:
 Structured result:
 
 ```json
-{ "buckets": ["documents", "media"] }
+{
+  "buckets": ["documents", "media"],
+  "refreshedAt": "2026-09-11T08:00:00.000Z",
+  "stale": false
+}
 ```
 
-`list_connections` already includes this list for every connection; call this tool to refresh one connection or retry one that reported `bucketsError`. The current implementation returns bucket names as strings. Only visible buckets allowed by both the connection restriction and delegated permissions are returned. An empty array is a successful result.
+`list_connections` already includes this list for every connection; call this tool to refresh one connection or retry one that reported `bucketsError`. It always asks the storage provider again, bypassing the 15-minute cache. `stale: true` means the provider could not be reached and the last cached inventory was returned; if there is no cached inventory, the call fails instead. Bucket names are returned as strings. Only visible buckets allowed by both the connection restriction and delegated permissions are returned. An empty array is a successful result.
 
 ## `list_objects`
 
@@ -123,7 +137,7 @@ Read-only with respect to storage. Input:
 }
 ```
 
-The content includes a `resource_link` to a quickS3 transfer URL. Structured result:
+The content includes a `resource_link` to the download link. Structured result:
 
 ```json
 {
@@ -133,15 +147,15 @@ The content includes a `resource_link` to a quickS3 transfer URL. Structured res
 }
 ```
 
-The quickS3 transfer link lasts five minutes and permits up to five successful redemptions. Each redemption rechecks authorization, creates a provider URL lasting about one minute, counts one use, and redirects to the provider. Follow redirects. A HEAD request runs the same checks and answers 200 without counting a use. A fresh link is required once the link expires or its uses run out.
+The download link is valid for five minutes and works up to five times. Each use rechecks authorization, creates a provider URL valid for about one minute, and redirects to the provider. Follow redirects. A HEAD request runs the same checks and answers 200 without counting a use. Create a new download link when the link expires or has no uses left.
 
-Common redemption responses:
+Common responses when you open the download link:
 
 - `403 forbidden`: the grant or current permissions no longer allow the object.
-- `410 not_found`: the handle is unknown, or its connection was deleted after the link was issued.
-- `410 expired_or_used`: the handle expired or all of its uses were spent.
-- `410 signing_failed`: the provider URL could not be created; this failure does not consume the handle.
-- Public `404 not_found`: malformed routing or an internal transfer lookup failure was deliberately concealed.
+- `410 not_found`: the link is unknown, or its connection was deleted after the link was created.
+- `410 expired_or_used`: the link expired or has no uses left.
+- `410 signing_failed`: quickS3 could not create the provider URL. This failure does not count as a use.
+- `404 not_found`: the link is malformed, or quickS3 hides an internal lookup failure on purpose.
 
 ## `create_share_link`
 
