@@ -111,7 +111,7 @@ See [`tool-contract.md`](plugins/quicks3/skills/quicks3-operator/references/tool
 | Upload refused because the object exists | The agent doesn't overwrite by default. Tell it explicitly to replace the file. |
 | Upload too large | The MCP server supports single uploads only (no multipart yet). Use the quickS3 web app for very large files. |
 | Download link fails | Links last 5 minutes and work up to 5 times. Ask the agent to create a new one. |
-| Share link shows "Link unavailable" | The link was revoked, the grant it was created under was revoked or expired, Read or Share was removed, or the organisation switched share links off. |
+| Share link shows "Link unavailable" | The link was revoked, the grant it was created under was revoked or expired, Read or Share was removed, or the organization switched share links off. |
 
 ## Learn more
 

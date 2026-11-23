@@ -33,6 +33,14 @@ File bytes move directly between Claude and your storage provider. Only listings
 - A quickS3 organization with at least one storage connection. New to quickS3? [Start a free 14-day trial](https://quicks3.com).
 - A quickS3 role that gives you access to the buckets or folders Claude should use.
 
+## Install
+
+In Claude Code, run:
+
+```
+/plugin install quicks3 --marketplace QuickS3-com/skill
+```
+
 ## Sign in
 
 After installing, connect the `QuickS3` server and sign in. quickS3 opens a consent page where you choose the roles to delegate and how long the access lasts (30, 60, or 90 days). You can revoke the grant at any time from that page or from **AI agents** in quickS3.
@@ -59,7 +67,7 @@ See [tool-contract.md](skills/quicks3-operator/references/tool-contract.md) for 
 | Upload refused because the object exists | Claude doesn't overwrite by default. Tell it explicitly to replace the file. |
 | Upload too large | The MCP server supports single uploads only (no multipart yet). Use the quickS3 web app for very large files. |
 | Download link fails | Links last 5 minutes and work up to 5 times. Ask Claude to create a new one. |
-| Share link shows "Link unavailable" | The link was revoked, the grant it was created under was revoked or expired, Read or Share was removed, or the organisation switched share links off. |
+| Share link shows "Link unavailable" | The link was revoked, the grant it was created under was revoked or expired, Read or Share was removed, or the organization switched share links off. |
 
 ## Learn more
 

@@ -1,6 +1,6 @@
 ---
 name: quicks3-operator
-description: Use before you call any quickS3 MCP tool (list_connections, list_buckets, list_objects, create_download_link, create_upload_url, create_share_link). Use when the user wants to find, list, read, download, upload, or share files in cloud storage (S3, R2, B2, Spaces, Wasabi, Azure Blob, MinIO) and quickS3 tools are available. Use when a quickS3 link fails or quickS3 refuses access.
+description: Use before you call any quickS3 MCP tool (list_connections, list_buckets, list_objects, create_download_link, create_upload_url, create_share_link). Use when the user wants to find, list, read, download, upload, or share files in cloud storage (S3, GCS, R2, B2, Spaces, Wasabi, Azure Blob, MinIO) and quickS3 tools are available. Use when a quickS3 link fails or quickS3 refuses access.
 ---
 
 # quickS3 Operator
@@ -9,7 +9,7 @@ description: Use before you call any quickS3 MCP tool (list_connections, list_bu
 
 Each term has one meaning in this skill:
 
-- **Connection**: a storage account that the organisation added to quickS3. Use its `id` in tool calls.
+- **Connection**: a storage account that the organization added to quickS3. Use its `id` in tool calls.
 - **File**: a stored object. `list_objects` returns it with `kind: "object"`.
 - **Folder**: a key that ends in `/`. `list_objects` returns it with `kind: "prefix"`.
 - **Access grant**: the access that the user approved for you in quickS3. It has roles and an expiry date.
@@ -79,7 +79,7 @@ If the download fails:
 
 If quickS3 refuses:
 
-- If the duration is longer than the organisation allows, call again with the maximum from the error message. Tell the user.
+- If the duration is longer than the organization allows, call again with the maximum from the error message. Tell the user.
 - For other refusals, tell the user. Do not create a new link to get around the refusal.
 
 Other rules:
@@ -92,7 +92,7 @@ The share link stops working when one of these occurs:
 - The user revokes the access grant.
 - The file loses Read or Share.
 - Someone revokes the link.
-- The organisation switches share links off.
+- The organization switches share links off.
 
 ## Upload a file
 
