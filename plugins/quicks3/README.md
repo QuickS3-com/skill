@@ -38,7 +38,8 @@ File bytes move directly between Claude and your storage provider. Only listings
 In Claude Code, run:
 
 ```
-/plugin install quicks3 --marketplace QuickS3-com/skill
+/plugin marketplace add QuickS3-com/skill
+/plugin install quicks3@quicks3
 ```
 
 ## Sign in
