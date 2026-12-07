@@ -14,7 +14,7 @@ This repository contains the client plugin and skill. The MCP server itself is h
 
 ## How it works
 
-![quickS3 architecture: AI agents, your team, and share links all pass through quickS3 authentication and role checks; storage credentials stay in quickS3, and files move directly to and from storage through expiring signed URLs](docs/images/quicks3-architecture.png)
+![quickS3 architecture: AI agents, your team, and share links all pass through quickS3 authentication and role checks; storage credentials stay in quickS3, and files move directly to and from storage through expiring signed URLs](https://quicks3.com/docs/diagrams/quicks3-architecture.webp)
 
 An AI agent acts on behalf of your quickS3 user account. It can use only the roles you delegate to it, which are some or all of your own roles, so it can never do more than you can:
 
@@ -58,7 +58,7 @@ claude plugin install quicks3@quicks3
 Run `/mcp` in Claude Code and choose `QuickS3` to sign in. quickS3 opens a consent page where you choose the roles to delegate and how long the access lasts (30, 60, or 90 days). The agent can do exactly what those roles allow, nothing more. You can revoke the grant at any time from the same page or from **AI agents** in quickS3.
 
 <p align="center">
-  <img src="docs/images/authorize-claude-code.png" width="560" alt="quickS3 consent page: Claude Code asks to act in an organization; the user selects the AI Agent role, its allowed folders are listed, access lifetime is set to 30 days, and existing AI grants can be revoked">
+  <img src="https://quicks3.com/docs/screenshots/v1.9.0/ai-connect-authorize-light.png" width="560" alt="quickS3 consent page: an AI client asks to act in an organization; the user selects the role to delegate, its allowed folders are listed, and access lifetime is set to 30 days">
 </p>
 
 ## Claude.ai and Claude Desktop
