@@ -1,6 +1,6 @@
 {
   "name": "quicks3",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "Browse, transfer, and share files through the quickS3 MCP server",
   "author": {
     "name": "quickS3",
@@ -27,9 +27,7 @@
       "Upload a file to quickS3 without overwriting anything.",
       "Create a quickS3 share link for a file that lasts 7 days."
     ],
-    "brandColor": "#6E0F2B",
-    "composerIcon": "./.claude-plugin/icon.png",
-    "logo": "./.claude-plugin/icon.png"
+    "brandColor": "#6E0F2B"
   },
   "mcpServers": "./.mcp.json"
 }
