@@ -7,8 +7,7 @@ Every successful tool result carries its data twice: as `structuredContent`, and
 ## Server
 
 - MCP server identifier: `QuickS3`
-- Transport: Streamable HTTP
-- Endpoint: `https://quicks3.com/mcp`
+- Transport: Streamable HTTP, hosted by quickS3
 - Authentication: Browser-based OAuth with a quickS3 access grant
 
 The access grant delegates selected roles the user already holds. It does not expose provider credentials. Role removal, permission changes, membership changes, grant revocation, and grant expiry affect subsequent calls.
@@ -141,7 +140,7 @@ The content includes a `resource_link` to the download link. Structured result:
 
 ```json
 {
-  "url": "https://quicks3.com/...",
+  "url": "<download link>",
   "transferId": "xfer_...",
   "expiresAt": "2026-09-11T08:05:00.000Z"
 }
@@ -176,7 +175,7 @@ Structured result:
 
 ```json
 {
-  "shareUrl": "https://quicks3.com/shrt/<code>",
+  "shareUrl": "<share link>",
   "shareLinkId": "3f0c...",
   "expiresAt": "2026-09-18T08:00:00.000Z",
   "limitedByGrant": false
@@ -208,7 +207,7 @@ Structured result:
 
 ```json
 {
-  "url": "https://storage-provider.example/presigned-secret",
+  "url": "<presigned upload URL>",
   "method": "PUT",
   "headers": {},
   "expiresAt": "2026-09-11T08:15:00.000Z",
