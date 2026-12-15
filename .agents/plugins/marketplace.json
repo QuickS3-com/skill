@@ -8,7 +8,7 @@
       "name": "quicks3",
       "source": {
         "source": "local",
-        "path": "./plugins/quicks3"
+        "path": "./plugins/quicks3-codex"
       },
       "policy": {
         "installation": "AVAILABLE",

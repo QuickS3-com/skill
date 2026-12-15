@@ -14,16 +14,16 @@ Supported providers: AWS S3, Google Cloud Storage, Azure Blob Storage, Cloudflar
 
 ## What the plugin contains
 
-- A reference to the quickS3 hosted MCP server at `https://quicks3.com/mcp` (Streamable HTTP with OAuth). The server is run by quickS3; its source is not part of this plugin.
+- A reference to the quickS3 hosted MCP server (Streamable HTTP with OAuth). The server is run by quickS3; its source is not part of this plugin.
 - The `quicks3-operator` skill, which teaches Claude to list narrowly, download through short-lived links, share files only when asked, and upload without overwriting by default.
 
-The plugin has no hooks, no scripts, and no local executables, and it installs no packages.
+The plugin has no hooks, no scripts, and no local programs.
 
 ## What it sends and fetches
 
-- Tool calls go to `https://quicks3.com/mcp`. They carry connection IDs, bucket names, folder prefixes, object keys, and, for uploads, the file size and content type.
+- Tool calls go to the quickS3 MCP server. They carry connection IDs, bucket names, folder prefixes, object keys, and, for uploads, the file size and content type.
 - When you ask for a download, Claude follows a short-lived quickS3 link that redirects to a signed URL at your storage provider, and the file is fetched from there.
-- When you ask for an upload, Claude sends the file with an HTTP `PUT` directly to a signed URL at your storage provider.
+- When you ask for an upload, Claude sends the file directly to a signed URL at your storage provider.
 - When you ask to share a file, quickS3 creates a public link that anyone holding it can use until it expires.
 
 File bytes move directly between Claude and your storage provider. Only listings and metadata pass through the MCP server. Every request, sign-in, grant, and link open is recorded in the quickS3 audit log.
@@ -33,18 +33,9 @@ File bytes move directly between Claude and your storage provider. Only listings
 - A quickS3 organization with at least one storage connection. New to quickS3? [Start a free 14-day trial](https://quicks3.com).
 - A quickS3 role that gives you access to the buckets or folders Claude should use.
 
-## Install
-
-In Claude Code, run:
-
-```
-/plugin marketplace add QuickS3-com/skill
-/plugin install quicks3@quicks3
-```
-
 ## Sign in
 
-After installing, connect the `QuickS3` server and sign in. quickS3 opens a consent page where you choose the roles to delegate and how long the access lasts (30, 60, or 90 days). You can revoke the grant at any time from that page or from **AI agents** in quickS3.
+After you add the plugin, connect the `QuickS3` server and sign in. quickS3 opens a consent page where you choose the roles to delegate and how long the access lasts (30, 60, or 90 days). You can revoke the grant at any time from that page or from **AI agents** in quickS3.
 
 ## Tools
 
@@ -55,7 +46,7 @@ After installing, connect the `QuickS3` server and sign in. quickS3 opens a cons
 | `list_objects` | One folder level, paginated |
 | `create_download_link` | Download link, valid 5 minutes, up to 5 uses |
 | `create_share_link` | Public share link for someone else, valid 5 minutes to 30 days (default 24 hours). Needs Read and Share. |
-| `create_upload_url` | Presigned `PUT` URL, valid 15 minutes, no overwrite by default |
+| `create_upload_url` | Signed upload URL, valid 15 minutes, no overwrite by default |
 
 See [tool-contract.md](skills/quicks3-operator/references/tool-contract.md) for schemas and errors.
 
